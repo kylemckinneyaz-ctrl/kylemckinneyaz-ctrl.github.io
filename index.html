@@ -5,28 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pavlov's Sesh</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="animations.js"></script>
+    <style>
+        /* Put your CSS styling here */
+        body { font-family: Arial, sans-serif; }
+        .mascot { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+    </style>
 </head>
 <body>
+    <header><h1>Welcome to Pavlov's Sesh</h1></header>
     <div class="container">
-        <header>
-            <h1>Pavlov's Sesh</h1>
-            <div class="branding">
-                <img src="km83-branding.png" alt="KM83 Branding">
-            </div>
-            <div id="timer">00:00</div>
-        </header>
-        <main>
-            <div id="youtube-container">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/example-video" frameborder="0" allowfullscreen></iframe>
-            </div>
-            <canvas id="tag-wall" width="800" height="600"></canvas>
-        </main>
-        <footer>
-            <p>&copy; 2026 Pavlov's Sesh</p>
-        </footer>
+        <canvas id="tagWall"></canvas>
+        <img src="mascot.png" class="mascot" alt="Mascot">
+        <div id="timer">Timer: <span id="timeValue">0</span> seconds</div>
+        <div id="jukebox">
+            <h2>Jukebox</h2>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLlMwh7Zku7gbc1w8vNmG2_wR-c3qE3XhV" frameborder="0" allowfullscreen></iframe>
+        </div>
     </div>
-    <script src="timer.js"></script>
-    <script src="tag-wall.js"></script>
+    <script>
+        // Add your JavaScript functionality here
+        let timerValue = 0;
+        setInterval(() => {
+            timerValue++;
+            document.getElementById('timeValue').innerText = timerValue;
+        }, 1000);
+        const tagCanvas = document.getElementById('tagWall');
+        // Init your canvas for drawing tag wall here.
+    </script>
 </body>
 </html>
