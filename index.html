@@ -4,60 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pavlov's Sesh</title>
-    <style>
-        body { font-family: Arial, sans-serif; }
-        #timer { font-size: 2em; margin: 20px; }
-        #mascot { width: 100px; height: auto; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script src="animations.js"></script>
 </head>
 <body>
-    <h1>Pavlov's Sesh</h1>
-    <div id="timer">00:00</div>
-    <button onclick="startTimer()">Start Timer</button>
-    <img id="mascot" src="mascot.png" alt="Mascot">
-    <h2>YouTube Jukebox</h2>
-    <input type="text" id="youtubeUrl" placeholder="Enter YouTube URL">
-    <button onclick="addVideo()">Add Video</button>
-    <div id="videoList"></div>
-    <h2>Tag Wall</h2>
-    <input type="text" id="tagInput" placeholder="Enter a tag">
-    <button onclick="addTag()">Add Tag</button>
-    <div id="tagWall"></div>
-
-    <script>
-        let timer;
-        let seconds = 0;
-
-        function startTimer() {
-            clearInterval(timer);
-            timer = setInterval(() => {
-                seconds++;
-                document.getElementById('timer').innerText = formatTime(seconds);
-            }, 1000);
-        }
-
-        function formatTime(secs) {
-            const minutes = Math.floor(secs / 60);
-            const remainingSeconds = secs % 60;
-            return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
-        }
-
-        function addVideo() {
-            const url = document.getElementById('youtubeUrl').value;
-            const videoList = document.getElementById('videoList');
-            const videoItem = document.createElement('div');
-            videoItem.innerHTML = `<iframe width='560' height='315' src='${url.replace('watch?v=', 'embed/')}' frameborder='0' allowfullscreen></iframe>`;
-            videoList.appendChild(videoItem);
-        }
-
-        function addTag() {
-            const tag = document.getElementById('tagInput').value;
-            const tagWall = document.getElementById('tagWall');
-            const tagItem = document.createElement('span');
-            tagItem.innerText = tag;
-            tagItem.style.margin = '5px';
-            tagWall.appendChild(tagItem);
-        }
-    </script>
+    <div class="container">
+        <header>
+            <h1>Pavlov's Sesh</h1>
+            <div class="branding">
+                <img src="km83-branding.png" alt="KM83 Branding">
+            </div>
+            <div id="timer">00:00</div>
+        </header>
+        <main>
+            <div id="youtube-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/example-video" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <canvas id="tag-wall" width="800" height="600"></canvas>
+        </main>
+        <footer>
+            <p>&copy; 2026 Pavlov's Sesh</p>
+        </footer>
+    </div>
+    <script src="timer.js"></script>
+    <script src="tag-wall.js"></script>
 </body>
 </html>
